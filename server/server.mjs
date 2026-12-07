@@ -48,9 +48,13 @@ export function createDeployer({ run, onRestart }) {
   };
 }
 
+// npm install/build run third-party code; keep OAuth, session and webhook secrets out of its environment.
+const DEPLOY_ENV_KEYS = ['PATH', 'HOME', 'LANG', 'REPO_DIR', 'RELEASES_DIR', 'CURRENT_LINK', 'GITHUB_BRANCH'];
+export const deployEnv = (env) => Object.fromEntries(DEPLOY_ENV_KEYS.filter((key) => env[key] !== undefined).map((key) => [key, env[key]]));
+
 function scriptDeployRun(env) {
   return () => new Promise((resolve) => {
-    const child = spawn('bash', [path.resolve(import.meta.dirname, '../deploy/deploy.sh')], { env, stdio: 'inherit' });
+    const child = spawn('bash', [path.resolve(import.meta.dirname, '../deploy/deploy.sh')], { env: deployEnv(env), stdio: 'inherit' });
     child.on('error', (error) => { console.error('deploy failed to start:', error.message); resolve(1); });
     child.on('close', (code) => { console.log(`deploy finished with code ${code}`); resolve(code ?? 1); });
   });

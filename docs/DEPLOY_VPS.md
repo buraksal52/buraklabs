@@ -16,7 +16,7 @@ Private repository: add a read-only deploy key to the repo (Settings → Deploy 
 ## 2. Secrets
 ```bash
 cp /srv/buraklabs/repo/deploy/buraklabs.env.example /etc/buraklabs.env
-chmod 600 /etc/buraklabs.env && chown root: /etc/buraklabs.env
+chmod 600 /etc/buraklabs.env && chown root:root /etc/buraklabs.env   # only systemd (root) reads it; the build user must not
 ```
 Fill it in. Generate `SESSION_SECRET` with `openssl rand -base64 48` and `GITHUB_WEBHOOK_SECRET` with `openssl rand -hex 32`.
 
@@ -26,7 +26,7 @@ Fill it in. Generate `SESSION_SECRET` with `openssl rand -base64 48` and `GITHUB
 
 ## 4. First build and start
 ```bash
-sudo -u buraklabs bash -c 'set -a; . /etc/buraklabs.env; set +a; /srv/buraklabs/repo/deploy/deploy.sh'
+sudo -u buraklabs env REPO_DIR=/srv/buraklabs/repo RELEASES_DIR=/srv/buraklabs/releases CURRENT_LINK=/srv/buraklabs/current /srv/buraklabs/repo/deploy/deploy.sh
 cp /srv/buraklabs/repo/deploy/buraklabs.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now buraklabs
 cp /srv/buraklabs/repo/deploy/Caddyfile /etc/caddy/Caddyfile && systemctl reload caddy

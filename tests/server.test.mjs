@@ -4,7 +4,7 @@ import { createHmac } from 'node:crypto';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { createApp, createDeployer, verifyGithubSignature } from '../server/server.mjs';
+import { createApp, createDeployer, deployEnv, verifyGithubSignature } from '../server/server.mjs';
 
 const dist = mkdtempSync(path.join(tmpdir(), 'bl-dist-'));
 mkdirSync(path.join(dist, 'admin'));
@@ -109,4 +109,9 @@ test('deployer runs one build at a time, coalesces extra pushes and restarts on 
   assert.equal(maxActive, 1);
   assert.equal(runs, 2);
   assert.equal(restarted, 1);
+});
+
+test('the build process never receives OAuth, session or webhook secrets', () => {
+  const env = deployEnv({ PATH: '/usr/bin', HOME: '/home/x', REPO_DIR: '/r', SESSION_SECRET: 's', GITHUB_CLIENT_SECRET: 'c', GITHUB_WEBHOOK_SECRET: 'w', GITHUB_CLIENT_ID: 'i' });
+  assert.deepEqual(Object.keys(env).sort(), ['HOME', 'PATH', 'REPO_DIR']);
 });
