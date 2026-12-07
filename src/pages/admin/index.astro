@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminApp from '../../features/admin/AdminApp';
+---
+<BaseLayout locale="en" path="/admin" noindex title="Admin — BurakLabs" description="Private BurakLabs content editor.">
+  <main id="main-content" data-pagefind-ignore>
+    <p class="eyebrow">BurakLabs / Admin</p>
+    <h1 class="admin-title">Content studio</h1>
+    <AdminApp client:only="react" />
+  </main>
+</BaseLayout>
+<style is:global>
+  .admin-title { font-size: clamp(2rem, 5vw, 3.5rem); margin: 12px 0 32px; }
+</style>

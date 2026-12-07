@@ -1,0 +1,10 @@
+# Copy to .dev.vars for `npm run admin:dev`. In production set these in Cloudflare Pages > Settings > Variables and Secrets.
+# GitHub OAuth App: callback URL must be <site origin>/api/auth/callback (http://localhost:8788/api/auth/callback locally).
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# At least 32 random characters: openssl rand -base64 48
+SESSION_SECRET=
+# Optional (defaults shown)
+ADMIN_GITHUB_LOGIN=buraksal52
+GITHUB_REPO=buraksal52/buraklabs
+GITHUB_BRANCH=main

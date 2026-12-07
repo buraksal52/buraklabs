@@ -8,6 +8,6 @@ export default defineConfig({
   integrations: [
     mdx(),
     react(),
-    sitemap({ filter: (page) => !page.endsWith('/search') && !page.endsWith('/search/') })
+    sitemap({ filter: (page) => !page.endsWith('/search') && !page.endsWith('/search/') && !page.includes('/admin') })
   ]
 });

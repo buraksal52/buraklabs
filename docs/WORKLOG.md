@@ -294,6 +294,14 @@ Follow the revised prototype-first order in `docs/REMAINING_PLAN.md`. Defer fina
 - Known issues / risks:
 - Next concrete task:
 
+## Admin panel handoff
+- Date and agent: 2026-12-07 — Claude Code
+- Scope / changes: Added owner-only `/admin` (ADR-011): React editor for EN/TR projects, research, writing, profile/About JSON and media upload; Cloudflare Pages Functions for GitHub OAuth (`functions/api/auth`) and a validated, path-allowlisted GitHub Contents API proxy (`functions/api/admin`). Shared logic in `src/lib/admin`. `/admin` is `noindex`, excluded from sitemap/Pagefind, with `public/_headers`. Added `yaml` as a direct dependency. `.pages.yml` left in place as a fallback.
+- Setup still required from the owner: GitHub OAuth App + Cloudflare env vars (see `docs/INTEGRATIONS.md`). Nothing was deployed.
+- Verification: `npm run check` — PASS (0 errors); `npm test` — PASS (24 tests, incl. mocked-GitHub API tests); `npm run build` — PASS (22 pages indexed, `/admin` not in sitemap). NOT RUN: real GitHub OAuth sign-in, real commit, and browser/mobile/a11y inspection of the admin UI (needs the OAuth app and a browser session).
+- Known conflict: AGENTS.md rule 3 still says no auth/CMS runtime; ADR-011 records the owner's newer decision. AGENTS.md wording not edited.
+- Example commit message: `feat(admin): add owner-only content admin with GitHub OAuth`
+
 ## GEO navigation context handoff
 - Date and agent: 2026-10-17 — Codex
 - Scope / changes: Added localized `BreadcrumbList` JSON-LD to About, research and published project routes so answer engines can understand each page’s relationship to BurakLabs and its content hierarchy.

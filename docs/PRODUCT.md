@@ -22,7 +22,7 @@ Hero studio statement + purposeful experimental scene → selected work (3–4) 
 LucidUI, Remotion Studio, Physim, AB/C, Ghostellar, MIV Blockspace. These names are candidate entries, NOT permission to claim outcomes or public availability. Paper/acceptance statuses and CV must be owner verified. Research topics only after their existence and publication rights are confirmed.
 
 ## Explicitly out of scope
-Accounts, comments, admin panel, runtime DB, AI chat, full realtime GitHub firehose, shared backend, auto-generated CV claims, CMS UI, all products embedded in parent page. Contact can be mailto + verified profiles; no form backend.
+Accounts, comments, runtime DB, AI chat, full realtime GitHub firehose, shared backend, auto-generated CV claims, CMS UI, all products embedded in parent page. Contact can be mailto + verified profiles; no form backend.
 
 ## Success conditions
 Real portfolio content, two working demos (can be small native simulators), complete UI translations + honest missing-content handling, reliable navigation/search, accessible reduced-motion experience, verified data/links, clear route to PDF CV and contact. Avoid artificial traffic/conversion claims.
