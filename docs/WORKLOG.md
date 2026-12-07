@@ -294,6 +294,12 @@ Follow the revised prototype-first order in `docs/REMAINING_PLAN.md`. Defer fina
 - Known issues / risks:
 - Next concrete task:
 
+## VPS installation handoff
+- Date and agent: 2026-12-07 — Claude Code
+- State on 31.58.247.154 (Ubuntu 24.04, shared with Coolify/Traefik): Node 24.23.0, user `buraklabs`, repo clone and first release built in `/srv/buraklabs`, `buraklabs.service` active on `10.0.1.1:8790`, `/etc/buraklabs.env` created (secrets generated on the server; GitHub OAuth id/secret still empty), narrow ufw rule for the Traefik network. The Traefik route is staged as `/data/coolify/proxy/dynamic/buraklabs.yaml.pending` and is NOT active.
+- Remaining owner steps: point DNS for `buraklabs.studio` and `www` at the server, activate the route, create the GitHub OAuth App and webhook, fill `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` in `/etc/buraklabs.env`, restart the service.
+- Not run: public HTTPS (needs DNS), webhook delivery, OAuth sign-in.
+
 ## Self-hosted runtime handoff
 - Date and agent: 2026-12-07 — Claude Code
 - Scope / changes: Cloudflare Pages did not run `functions/` (live `/api/auth/callback` returned the static 404). Added `server/server.mjs` (static server + the same admin handlers + signed GitHub push webhook + serialized deployer), `deploy/` (deploy script with atomic release switch and rollback, systemd unit, Caddyfile, env example) and `docs/DEPLOY_VPS.md`. ADR-012 records the move; `functions/` is kept as the shared handler source.

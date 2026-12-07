@@ -1,0 +1,41 @@
+# Traefik (Coolify proxy) route for the buraklabs service. Copy to /data/coolify/proxy/dynamic/buraklabs.yaml
+# only after DNS for buraklabs.studio and www points at this server, so Let's Encrypt can validate.
+# The service listens on the Coolify docker network gateway (HOST=10.0.1.1 in /etc/buraklabs.env).
+http:
+  routers:
+    buraklabs-http:
+      entryPoints: [http]
+      rule: Host(`buraklabs.studio`) || Host(`www.buraklabs.studio`)
+      middlewares: [buraklabs-https]
+      service: noop@internal
+    buraklabs-www:
+      entryPoints: [https]
+      rule: Host(`www.buraklabs.studio`)
+      middlewares: [buraklabs-www-redirect]
+      service: noop@internal
+      tls:
+        certResolver: letsencrypt
+    buraklabs:
+      entryPoints: [https]
+      rule: Host(`buraklabs.studio`)
+      middlewares: [buraklabs-compress]
+      service: buraklabs
+      tls:
+        certResolver: letsencrypt
+  middlewares:
+    buraklabs-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    buraklabs-www-redirect:
+      redirectRegex:
+        regex: ^https://www\.buraklabs\.studio/(.*)
+        replacement: https://buraklabs.studio/${1}
+        permanent: true
+    buraklabs-compress:
+      compress: {}
+  services:
+    buraklabs:
+      loadBalancer:
+        servers:
+          - url: http://10.0.1.1:8790

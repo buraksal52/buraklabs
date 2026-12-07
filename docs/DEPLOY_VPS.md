@@ -42,3 +42,10 @@ Caddy obtains HTTPS certificates automatically once DNS points at the server and
 - The service restarts itself (exit 75, systemd `Restart=always`) only when `server/`, `functions/`, `src/lib/admin`, `deploy/` or the lockfile changed.
 - Roll back: `ln -sfn /srv/buraklabs/releases/<older> /srv/buraklabs/current` (the last 5 releases are kept).
 - `functions/` and `public/_headers` are still valid for Cloudflare Pages but unused here.
+
+## Variant: server already runs Coolify (Traefik on 80/443)
+Do not install Caddy; it would collide with Traefik. Instead:
+- `/etc/buraklabs.env`: `HOST=10.0.1.1` (the Coolify docker network gateway, not reachable from the internet) and `PORT=8790`.
+- `ufw allow proto tcp from 10.0.1.0/24 to 10.0.1.1 port 8790` so only the Traefik container can reach it.
+- Put `deploy/traefik.yaml` at `/data/coolify/proxy/dynamic/buraklabs.yaml` **after** DNS points at the server; Traefik watches the directory, requests the Let's Encrypt certificate and starts routing. Remove the file to take the site off Traefik.
+- Node is installed from the official tarball in `/usr/local/lib/nodejs` and linked into `/usr/local/bin` and `/usr/bin/node`.
