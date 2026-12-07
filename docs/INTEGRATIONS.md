@@ -16,7 +16,7 @@ Root `data-theme=light|dark` with `system` preference; minimal pre-paint inline 
 Static output `dist`, GitHub push preview and production from main, custom domain `buraklabs.studio`, HTTPS, appropriate DNS. Node/pnpm pinned. Avoid unsupported assumption that Pages provides dynamic backend by default; use separate Workers only after a documented need.
 
 ## Admin panel (`/admin`)
-Owner-only editor, see ADR-011. One-time setup:
+Owner-only editor, see ADR-011. **Current hosting is the owner VPS: follow `docs/DEPLOY_VPS.md`.** The Cloudflare steps below are legacy and apply only if the site is ever moved back to Cloudflare Pages. One-time setup:
 1. GitHub → Settings → Developer settings → OAuth Apps → New. Homepage `https://buraklabs.studio`, callback `https://buraklabs.studio/api/auth/callback` (add a second app with `http://localhost:8788/api/auth/callback` for local use).
 2. Cloudflare Pages → Settings → Variables and Secrets (Production): `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (secret), `SESSION_SECRET` (secret, `openssl rand -base64 48`). Optional: `ADMIN_GITHUB_LOGIN` (default `buraksal52`), `GITHUB_REPO` (default `buraksal52/buraklabs`), `GITHUB_BRANCH` (default `main`).
 3. Deploy, open `/admin`, sign in. Each save is one commit (`content(create|update|delete): <path>`); the existing Cloudflare Pages build publishes it. The OAuth scope is `repo` so commits work on a private repository; the token never reaches client JavaScript.

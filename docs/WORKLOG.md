@@ -294,6 +294,12 @@ Follow the revised prototype-first order in `docs/REMAINING_PLAN.md`. Defer fina
 - Known issues / risks:
 - Next concrete task:
 
+## Self-hosted runtime handoff
+- Date and agent: 2026-12-07 — Claude Code
+- Scope / changes: Cloudflare Pages did not run `functions/` (live `/api/auth/callback` returned the static 404). Added `server/server.mjs` (static server + the same admin handlers + signed GitHub push webhook + serialized deployer), `deploy/` (deploy script with atomic release switch and rollback, systemd unit, Caddyfile, env example) and `docs/DEPLOY_VPS.md`. ADR-012 records the move; `functions/` is kept as the shared handler source.
+- Verification: `npm test` — PASS (33 tests incl. static serving, traversal, redirects, webhook signature, deployer); local smoke test of the server against the real `dist` (home, TR, admin, pagefind, sitemap, 404, API 302/401) — PASS. NOT RUN on a real VPS: systemd unit, Caddy, webhook delivery, `deploy.sh` end to end, real OAuth sign-in.
+- Example commit message: `feat(deploy): add self-hosted Node server, webhook rebuilds and VPS guide`
+
 ## Admin panel handoff
 - Date and agent: 2026-12-07 — Claude Code
 - Scope / changes: Added owner-only `/admin` (ADR-011): React editor for EN/TR projects, research, writing, profile/About JSON and media upload; Cloudflare Pages Functions for GitHub OAuth (`functions/api/auth`) and a validated, path-allowlisted GitHub Contents API proxy (`functions/api/admin`). Shared logic in `src/lib/admin`. `/admin` is `noindex`, excluded from sitemap/Pagefind, with `public/_headers`. Added `yaml` as a direct dependency. `.pages.yml` left in place as a fallback.

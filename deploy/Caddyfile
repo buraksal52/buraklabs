@@ -1,0 +1,8 @@
+www.buraklabs.studio {
+	redir https://buraklabs.studio{uri} permanent
+}
+
+buraklabs.studio {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8787
+}

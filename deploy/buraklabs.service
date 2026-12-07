@@ -1,0 +1,18 @@
+[Unit]
+Description=BurakLabs site and admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=buraklabs
+WorkingDirectory=/srv/buraklabs/repo
+EnvironmentFile=/etc/buraklabs.env
+ExecStart=/usr/bin/node server/server.mjs
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
